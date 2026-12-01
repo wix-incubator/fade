@@ -21,7 +21,10 @@ Any Wix account can sign in. Making videos uses your workspace's balance: it sta
 
 ## Install
 
-In Claude Code: `/plugin install fade --marketplace wix-incubator/fade`, then `/mcp` → fade → Authenticate. In Claude and Cowork: Customize → Plugins → Add marketplace → `wix-incubator/fade`, then connect Fade and sign in with Wix.
+- **Claude Code:** `/plugin install fade --marketplace wix-incubator/fade`, then `/mcp` → fade → Authenticate.
+- **Claude and Cowork:** Customize → Plugins → Add marketplace → `wix-incubator/fade`, then connect Fade and sign in with Wix.
+- **Cursor / Grok Build:** Add `wix-incubator/fade` as a plugin marketplace or connect `https://mcp.tryfade.ai/mcp` (Streamable HTTP, OAuth).
+- **Grok Bot:** Connect apps → Add a custom connector → Remote HTTPS → `https://mcp.tryfade.ai/mcp`.
 
 ## Privacy, terms and support
 
