@@ -1,7 +1,7 @@
 {
   "name": "fade",
-  "version": "1.0.9",
-  "description": "Make and remake video ads with Fade: your Brand folder, projects and priced plans, from your AI app.",
+  "version": "1.0.10",
+  "description": "Make and remake video ads with Fade: your Brand folder, projects, priced plans, and bots, from your AI app.",
   "author": {
     "name": "Wix"
   },
@@ -11,7 +11,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Fade by Wix",
-    "shortDescription": "Make and remake video ads with Fade",
+    "shortDescription": "Make and remake video ads",
     "developerName": "Wix",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",

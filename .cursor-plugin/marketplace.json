@@ -1,0 +1,16 @@
+{
+  "name": "fade",
+  "owner": {
+    "name": "Wix"
+  },
+  "metadata": {
+    "description": "Make and remake video ads with Fade by Wix: Brand folder, projects, priced plans, and Fade bots."
+  },
+  "plugins": [
+    {
+      "name": "fade",
+      "source": "./plugins/fade",
+      "description": "Make and remake video ads with Fade: your Brand folder, projects, priced plans, and bots, from your AI app."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "fade",
+  "description": "Make and remake video ads with Fade by Wix. Connects to Fade's remote MCP server for your Brand folder, projects, priced plans, storyboards, and Fade bots.",
+  "version": "1.0.10",
+  "author": {
+    "name": "Wix",
+    "url": "https://www.tryfade.ai"
+  },
+  "homepage": "https://www.tryfade.ai",
+  "repository": "https://github.com/wix-incubator/fade",
+  "license": "MIT",
+  "keywords": ["fade", "video-ads", "ad-creative", "brand-kit", "marketing", "mcp"],
+  "mcpServers": "./.mcp.json",
+  "skills": [
+    "./skills/onboarding",
+    "./skills/ad",
+    "./skills/remake",
+    "./skills/brand",
+    "./skills/projects",
+    "./skills/status"
+  ],
+  "logo": "assets/icon-plate.png"
+}
