@@ -7,7 +7,7 @@ description: >-
   a first ad. Use when someone says "set up Fade", "onboard me", "connect my brand to Fade", "add a
   new client to Fade", or when Fade's tools answer with an empty workspace or an empty Brand folder.
 kind: craft
-version: 10
+version: 11
 ---
 
 # Fade onboarding
@@ -56,9 +56,9 @@ website scan (`activeSiteRun`) or kit research (`webWizard.researchSessionId`) i
 wizard, resume those IDs (`fade_brand {siteRun}` and `fade_status {sessionId}`) instead of asking
 for their URL again or starting duplicates.
 
-**This is version 10 of this skill.** Once per conversation (skip inside the Fade app or when
+**This is version 11 of this skill.** Once per conversation (skip inside the Fade app or when
 `fade_onboarding` served this text directly), call `fade_list {limit: 1}` (free): if
-`fade-onboarding`'s `version` is higher than 10, mention once that they can run
+`fade-onboarding`'s `version` is higher than 11, mention once that they can run
 `npx skills update -g`, then continue.
 
 ### 1. Connect and sign in
@@ -68,7 +68,7 @@ If no `fade_*` tools are available, give the setup for their app from
 yourself, then they sign in in the browser.
 
 Call `fade_whoami` and say who they are signed in as. Any Wix account can sign in and start free:
-their Personal workspace includes the monthly Hobby allowance, so there is nothing to apply for.
+their Personal workspace starts with $3 of usage, granted once, so there is nothing to apply for.
 If a tool still answers `accepted: false` with a reason about access, relay its message as given
 and stop here.
 
@@ -84,8 +84,8 @@ one workspace per client.
    up another brand.
 3. For a brand with no workspace yet, confirm the name and call
    `fade_workspace {newWorkspace: "<brand name>"}`. Note that new shared workspaces start at
-   `$0.00` usage until an admin adds a plan or top-up (`Personal` includes the monthly Hobby
-   allowance). (Web: account menu → workspace switcher → **Create a workspace**.)
+   `$0.00` usage until an admin adds a plan or top-up (only `Personal` gets the one-time $3
+   starter). (Web: account menu → workspace switcher → **Create a workspace**.)
 4. Teammates are invited at `https://app.tryfade.ai/<workspaceId>/members`. Offer once; do not push.
 
 Confirm in one line: "Setting up <brand> in <workspace>."
