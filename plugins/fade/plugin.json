@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fade",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Make and remake video ads with Fade: your Brand folder, projects, priced plans, and bots, from your AI app.",
   "author": {
     "name": "Wix"
@@ -13,7 +13,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Fade by Wix",
+        "displayName": "Fade",
         "shortDescription": "Make and remake video ads",
         "longDescription": "Fade makes video ads for a brand. Connect it, sign in with any Wix account, and Fade reads the brand's website, logos, product photos and past ads into a Brand folder, builds a brand kit from them, remakes ads that already work for the product and makes new ones on brand.\n\nA new ad starts as a plan with its price, then a storyboard, and Fade waits for your yes before it makes the video. It never spends beyond the workspace's balance and stops to say so if an ad would cost much more than estimated.\n\nFor marketers, founders and agencies who run video ads. Any Wix account can sign in; the Personal workspace starts with $3 of free usage, and Pro plans start at $39/month on app.tryfade.ai.",
         "developerName": "Wix",
@@ -95,7 +95,7 @@
         "commerce_description": "No purchases happen in ChatGPT. Ads draw on the Fade workspace's prepaid balance (the Personal workspace starts with $3 of free usage; Pro from $39/month on app.tryfade.ai), and a new ad's price is shown for approval before the video is made."
       },
       "publication": {
-        "release_notes": "Fade plugin 1.0.11: Fade's MCP server (brand, projects, priced ad plans, and Fade bots), Cursor/Grok Build plugin manifests, OpenAI directory listing metadata, and six workflow skills. Free usage stated correctly: $3 on the Personal workspace."
+        "release_notes": "Fade plugin 1.0.12: the plugin is named Fade in every app. Fade's MCP server (brand, projects, priced ad plans, and Fade bots), Cursor/Grok Build plugin manifests, OpenAI directory listing metadata, and six workflow skills."
       }
     }
   }
