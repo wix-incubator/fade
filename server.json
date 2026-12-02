@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.tryfade.www/fade",
-  "title": "Fade by Wix",
+  "title": "Fade",
   "description": "Video ads from your AI app: remake ads that already work, storyboard every scene, approve the price.",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "websiteUrl": "https://www.tryfade.ai",
   "repository": {
     "url": "https://github.com/wix-incubator/fade",

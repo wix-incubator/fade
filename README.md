@@ -1,13 +1,13 @@
 # Fade skills
 
-Agent skills for [Fade by Wix](https://www.tryfade.ai), installable with the
+Agent skills for [Fade](https://www.tryfade.ai), installable with the
 [`skills`](https://github.com/vercel-labs/skills) CLI into Claude Code, Codex, Cursor and
 other agents.
 
 The skills drive Fade through its MCP server (`https://mcp.tryfade.ai/mcp`, sign in with a Wix
 account); [connect.md](skills/fade-onboarding/references/connect.md) has the setup for each app.
 
-## What is Fade by Wix?
+## What is Fade?
 
 Fade is an AI ad crew for performance teams, made by Wix.com Ltd. Point it at a video ad that
 already works and it writes new versions, draws every scene as a still, shows the estimate before

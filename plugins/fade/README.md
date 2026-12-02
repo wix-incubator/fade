@@ -1,4 +1,4 @@
-# Fade by Wix
+# Fade
 
 Fade makes video ads for a brand. This plugin connects your AI app to Fade and adds its commands, so you can build a brand kit, remake ads that already work and plan new ones from a conversation.
 
