@@ -3,11 +3,11 @@ name: fade-onboarding
 description: >-
   Set a person up in Fade (tryfade.ai, AI video ads) end to end: connect the Fade MCP and sign in,
   pick or make the workspace for their brand, fill its Brand folder (website read, logos, product
-  photos, guidelines, old ads), label it, build and approve the brand kit, then show how to start
+  photos, guidelines, old ads), label it, confirm the brand kit, pick a plan, then show how to start
   a first ad. Use when someone says "set up Fade", "onboard me", "connect my brand to Fade", "add a
   new client to Fade", or when Fade's tools answer with an empty workspace or an empty Brand folder.
 kind: craft
-version: 11
+version: 12
 ---
 
 # Fade onboarding
@@ -19,7 +19,7 @@ just less on-brand.
 
 If the person picks `instant-ad` (making an ad right now from their own media and prompt without
 setting up a brand kit first), follow `start.options` (`fade_upload` + `fade_chat {withoutBrand: true}`)
-immediately. When running the brand-kit flow below, end by showing step 8's starter prompts rather
+immediately. When running the brand-kit flow below, end by showing step 9's starter prompts rather
 than launching an unasked ad.
 
 The flow runs through the Fade MCP (the `fade_*` tools). If you are Fade's own agent in the Fade
@@ -45,9 +45,10 @@ Track progress with this checklist and show it when asked:
 - [ ] 3. Website read into the Brand folder
 - [ ] 4. Brand files added
 - [ ] 5. Files labelled
-- [ ] 6. Brand kit built
-- [ ] 7. Kit approved
-- [ ] 8. Ready for a first ad
+- [ ] 6. Brand kit confirmed
+- [ ] 7. Plan picked
+- [ ] 8. Deeper brand research (optional)
+- [ ] 9. Ready for a first ad
 ```
 
 Before starting, inspect `currentState` on `fade_onboarding`'s answer (if present), or call
@@ -56,9 +57,9 @@ website scan (`activeSiteRun`) or kit research (`webWizard.researchSessionId`) i
 wizard, resume those IDs (`fade_brand {siteRun}` and `fade_status {sessionId}`) instead of asking
 for their URL again or starting duplicates.
 
-**This is version 11 of this skill.** Once per conversation (skip inside the Fade app or when
+**This is version 12 of this skill.** Once per conversation (skip inside the Fade app or when
 `fade_onboarding` served this text directly), call `fade_list {limit: 1}` (free): if
-`fade-onboarding`'s `version` is higher than 11, mention once that they can run
+`fade-onboarding`'s `version` is higher than 12, mention once that they can run
 `npx skills update -g`, then continue.
 
 ### 1. Connect and sign in
@@ -80,7 +81,7 @@ one workspace per client.
 1. `fade_workspace` lists their workspaces (`recommendedWorkspaceId` marks a shared team workspace
    they joined while Personal has no work).
 2. If they joined a shared team workspace that already has an approved Brand folder and no personal
-   work, switch to it (`fade_workspace {workspaceId}`) and jump to step 8 unless they asked to set
+   work, switch to it (`fade_workspace {workspaceId}`) and jump to step 9 unless they asked to set
    up another brand.
 3. For a brand with no workspace yet, confirm the name and call
    `fade_workspace {newWorkspace: "<brand name>"}`. Note that new shared workspaces start at
@@ -100,7 +101,8 @@ website, call `fade_brand {fromSite: "acme.com"}`, and poll `fade_brand {siteRun
 Fade measures palette, typefaces, name and tagline (`look` in the answer) and files the logo,
 screenshot, pictures and `site.md` under `site/<host>/`. Share what was measured and filed plus
 `https://app.tryfade.ai/<workspaceId>/brand` to verify visually. If `blocked: "bot-check"`, do not
-retry; offer step 6 instead. Start step 4 without waiting.
+retry: ask for their logo, colours and typeface instead (step 4), and offer step 8 once there is
+a plan. Start step 4 without waiting.
 
 ### 4. Add the brand's own files
 
@@ -131,11 +133,28 @@ Call `fade_brand`, propose key labels from paths/readings, and apply on their OK
 - product photos (`role: "product-photo", product: "<name>"`);
 - top old ad (`role: "old-ad", note: "best performer, CTR 2.1%"`).
 
-### 6. Build the brand kit
+### 6. Confirm the brand kit (free)
 
-Fade's `brand-research` session drafts canon (`BRAND.md`), look, voice, products, sourced claims,
-compliance rules, audiences and market inside a capped `$0.50` research budget Fade covers (`$0.00`
-from workspace usage).
+This is the kit the Fade app shows before its plan: the name, colours, typeface and logo step 3
+measured (`look`), with the logo and files from steps 4–5. Show them in one short message with
+`https://app.tryfade.ai/<workspaceId>/brand` and ask: "Does this look like your brand?" Fix what
+they correct: their own logo or font (step 4), labels (step 5).
+
+Start no session here. Before a new workspace has a plan, `fade_chat` is refused with
+`refused: "onboarding"`, research included; deeper research is step 8.
+
+### 7. Pick a plan
+
+When `fade_onboarding`'s `onboarding.stage` is `plan` or `waiting-for-payment`, call
+`fade_onboarding {action: "plan"}` and give its `checkoutUrl` as a bare link: the person opens it
+and pays themselves. Ask them to say when they are done, then check `fade_onboarding` again. Skip
+this step when the workspace already has a plan or they joined a workspace they were invited to.
+
+### 8. Deeper brand research (optional, once there is a plan)
+
+Offer Fade's `brand-research` session: it drafts canon (`BRAND.md`), look, voice, products,
+sourced claims, compliance rules, audiences and market inside a capped `$0.50` research budget Fade
+covers (`$0.00` from workspace usage).
 
 If `currentState.webWizard.researchSessionId` exists, check `fade_status {sessionId}` instead of
 starting another. Otherwise, on their yes:
@@ -146,14 +165,12 @@ fade_chat {text: "Build this workspace's brand kit from <site>", skill: "brand-r
 
 Relay progress and questions (`fade_answer`), following with `fade_status {sessionId, after: lastSeq}`.
 
-### 7. Approve the kit
+Its drafts carry `note: "draft (inferred)"` and are ignored by ads until approved. Ask them to
+review `BRAND.md` and the drafts on **Brands** (where **Approve all** clears all draft notes) or
+with you. On explicit approval, clear notes via `fade_brand {label: [{path, note: ""}]}`; send
+requested edits back to `fade_chat {sessionId}`.
 
-Drafts carry `note: "draft (inferred)"` and are ignored by ads until approved. Ask them to review
-`BRAND.md` and the drafts on **Brands** (where **Approve all** clears all draft notes) or with you.
-On explicit approval, clear notes via `fade_brand {label: [{path, note: ""}]}`; send requested
-edits back to `fade_chat {sessionId}`.
-
-### 8. Ready for a first ad
+### 9. Ready for a first ad
 
 Give three ready-to-send prompts filled with their brand and product:
 
@@ -180,9 +197,9 @@ workspace yourself**:
   title **Brand kit**), **Brands → From website**, **Brands → Build the kit**, **Approve all** on
   the kit drafts banner, and **Account menu → Workspace settings** (for **Manage members** and
   Google key). Never write placeholder URLs like `<workspace id>`.
-- End with step 8's prompts inside `finish`'s `summary` (or a plain reply with no tool call).
+- End with step 9's prompts inside `finish`'s `summary` (or a plain reply with no tool call).
 
 ## Finishing
 
 Close with the checklist, what is in the Brand folder, `https://app.tryfade.ai/<workspaceId>`, and
-step 8's prompts (or the next open step if they paused early).
+step 9's prompts (or the next open step if they paused early).
