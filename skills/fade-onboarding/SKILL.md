@@ -7,7 +7,7 @@ description: >-
   a first ad. Use when someone says "set up Fade", "onboard me", "connect my brand to Fade", "add a
   new client to Fade", or when Fade's tools answer with an empty workspace or an empty Brand folder.
 kind: craft
-version: 12
+version: 13
 ---
 
 # Fade onboarding
@@ -57,9 +57,9 @@ website scan (`activeSiteRun`) or kit research (`webWizard.researchSessionId`) i
 wizard, resume those IDs (`fade_brand {siteRun}` and `fade_status {sessionId}`) instead of asking
 for their URL again or starting duplicates.
 
-**This is version 12 of this skill.** Once per conversation (skip inside the Fade app or when
+**This is version 13 of this skill.** Once per conversation (skip inside the Fade app or when
 `fade_onboarding` served this text directly), call `fade_list {limit: 1}` (free): if
-`fade-onboarding`'s `version` is higher than 12, mention once that they can run
+`fade-onboarding`'s `version` is higher than 13, mention once that they can run
 `npx skills update -g`, then continue.
 
 ### 1. Connect and sign in
@@ -68,8 +68,9 @@ If no `fade_*` tools are available, give the setup for their app from
 [references/connect.md](references/connect.md); in a terminal agent you may run the plugin install
 yourself, then they sign in in the browser.
 
-Call `fade_whoami` and say who they are signed in as. Any Wix account can sign in and start free:
-their Personal workspace starts with $3 of free usage, so there is nothing to apply for.
+Call `fade_whoami` and say who they are signed in as. Any Wix account can sign in. A new account
+sets up its workspace (step 2) and picks a plan (step 7) before its first ad; someone invited to a
+workspace works on that workspace's plan.
 If a tool still answers `accepted: false` with a reason about access, relay its message as given
 and stop here.
 
@@ -78,15 +79,17 @@ and stop here.
 **One brand = one workspace.** Every ad made in a workspace reads its Brand folder; agencies make
 one workspace per client.
 
-1. `fade_workspace` lists their workspaces (`recommendedWorkspaceId` marks a shared team workspace
-   they joined while Personal has no work).
-2. If they joined a shared team workspace that already has an approved Brand folder and no personal
-   work, switch to it (`fade_workspace {workspaceId}`) and jump to step 9 unless they asked to set
-   up another brand.
-3. For a brand with no workspace yet, confirm the name and call
-   `fade_workspace {newWorkspace: "<brand name>"}`. Note that new shared workspaces start at
-   `$0.00` usage until an admin adds a plan or top-up (only `Personal` gets the one-time $3 of free
-   usage). (Web: account menu → workspace switcher → **Create a workspace**.)
+1. **A new account** (`fade_onboarding`'s `onboarding.stage` is `set-up-workspace` or
+   `choose-workspace`): follow `onboarding.next`. Ask what to call them, one brand or many, their
+   team size and the workspace's name, then `fade_onboarding {action: "setup", ...}`; or, when they
+   were invited, `fade_onboarding {action: "join", workspaceId}` and jump to step 9 unless they
+   asked to set up another brand.
+2. **An account already set up:** `fade_workspace` lists their workspaces. If they are in a
+   workspace that already has an approved Brand folder, switch to it (`fade_workspace
+   {workspaceId}`) and jump to step 9 unless they asked to set up another brand.
+3. For another brand with no workspace yet, confirm the name and call
+   `fade_workspace {newWorkspace: "<brand name>"}`. A new workspace needs its own plan before its
+   first ad (step 7). (Web: account menu → workspace switcher → **Create a workspace**.)
 4. Teammates are invited at `https://app.tryfade.ai/<workspaceId>/members`. Offer once; do not push.
 
 Confirm in one line: "Setting up <brand> in <workspace>."
@@ -149,6 +152,8 @@ When `fade_onboarding`'s `onboarding.stage` is `plan` or `waiting-for-payment`, 
 `fade_onboarding {action: "plan"}` and give its `checkoutUrl` as a bare link: the person opens it
 and pays themselves. Ask them to say when they are done, then check `fade_onboarding` again. Skip
 this step when the workspace already has a plan or they joined a workspace they were invited to.
+For another workspace an account made (step 2.3), pass its id: `fade_onboarding {action: "plan",
+workspaceId}`.
 
 ### 8. Deeper brand research (optional, once there is a plan)
 
@@ -178,7 +183,7 @@ Give three ready-to-send prompts filled with their brand and product:
 - From their own video: "Remake this video for <product>", with the file or a link.
 - From scratch: "Make a 15-second vertical ad for <product> that <goal>".
 
-Fade asks on a `$0` plan first, draws preview stills under a small preview allowance, and quotes
+Fade asks first, draws preview stills under a small preview allowance, and quotes
 the video render before any video, voice or music is spent.
 
 ### Optional: Google AI Studio key
