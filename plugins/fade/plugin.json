@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Fade",
         "shortDescription": "Make and remake video ads",
-        "longDescription": "Fade makes video ads for a brand. Connect it, sign in with any Wix account, and Fade reads the brand's website, logos, product photos and past ads into a Brand folder, builds a brand kit from them, remakes ads that already work for the product and makes new ones on brand.\n\nA new ad starts as a plan, then a storyboard, and Fade waits for your yes before it makes the video.\n\nFor marketers, founders and agencies who run video ads. Any Wix account can sign in; the Personal workspace starts with $3 of free usage, and Pro plans start at $39/month on app.tryfade.ai.",
+        "longDescription": "Fade makes video ads for a brand. Connect it, sign in with any Wix account, and Fade reads the brand's website, logos, product photos and past ads into a Brand folder, builds a brand kit from them, remakes ads that already work for the product and makes new ones on brand.\n\nA new ad starts as a plan, then a storyboard, and Fade waits for your yes before it makes the video. It never spends beyond the workspace's balance and stops to say so.\n\nFor marketers, founders and agencies who run video ads. Any Wix account can sign in; the Personal workspace starts with $3 of free usage, and Pro plans start at $39/month on app.tryfade.ai.",
         "developerName": "Wix",
         "category": "Design",
         "capabilities": [

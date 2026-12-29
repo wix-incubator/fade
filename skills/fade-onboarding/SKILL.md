@@ -183,8 +183,8 @@ Give three ready-to-send prompts filled with their brand and product:
 - From their own video: "Remake this video for <product>", with the file or a link.
 - From scratch: "Make a 15-second vertical ad for <product> that <goal>".
 
-Fade asks first, draws preview stills under a small preview allowance, and quotes
-the video render before any video, voice or music is spent.
+Fade asks first, draws preview stills, and asks for your approval of the storyboard
+before any video, voice or music is made.
 
 ### Optional: Google AI Studio key
 

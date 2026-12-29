@@ -10,8 +10,8 @@ account); [connect.md](skills/fade-onboarding/references/connect.md) has the set
 ## What is Fade?
 
 Fade is an AI ad crew for performance teams, made by Wix.com Ltd. Point it at a video ad that
-already works and it writes new versions, draws every scene as a still, shows the estimate before
-a render runs, and makes only the videos you approve. One scene can be reworked while the rest of
+already works and it writes new versions, draws every scene as a still, waits for your approval
+before a render runs, and makes only the videos you approve. One scene can be reworked while the rest of
 the cut stays, and finished cuts are checked for captions, pacing and brand before you download.
 
 You direct it in plain words from the web studio at [app.tryfade.ai](https://app.tryfade.ai) or
