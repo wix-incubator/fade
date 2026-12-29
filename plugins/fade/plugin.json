@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fade",
-  "version": "1.0.12",
-  "description": "Make and remake video ads with Fade: your Brand folder, projects, priced plans, and bots, from your AI app.",
+  "version": "1.0.13",
+  "description": "Make and remake video ads with Fade: your Brand folder, projects, plans, and bots, from your AI app.",
   "author": {
     "name": "Wix"
   },
@@ -15,13 +15,13 @@
       "interface": {
         "displayName": "Fade",
         "shortDescription": "Make and remake video ads",
-        "longDescription": "Fade makes video ads for a brand. Connect it, sign in with any Wix account, and Fade reads the brand's website, logos, product photos and past ads into a Brand folder, builds a brand kit from them, remakes ads that already work for the product and makes new ones on brand.\n\nA new ad starts as a plan with its price, then a storyboard, and Fade waits for your yes before it makes the video. It never spends beyond the workspace's balance and stops to say so if an ad would cost much more than estimated.\n\nFor marketers, founders and agencies who run video ads. Any Wix account can sign in; the Personal workspace starts with $3 of free usage, and Pro plans start at $39/month on app.tryfade.ai.",
+        "longDescription": "Fade makes video ads for a brand. Connect it, sign in with any Wix account, and Fade reads the brand's website, logos, product photos and past ads into a Brand folder, builds a brand kit from them, remakes ads that already work for the product and makes new ones on brand.\n\nA new ad starts as a plan, then a storyboard, and Fade waits for your yes before it makes the video. It never spends beyond the workspace's balance and stops to say so.\n\nFor marketers, founders and agencies who run video ads. Any Wix account can sign in; the Personal workspace starts with $3 of free usage, and Pro plans start at $39/month on app.tryfade.ai.",
         "developerName": "Wix",
         "category": "Design",
         "capabilities": [
           "Read a brand's website into a Brand folder",
           "Build and approve a brand kit",
-          "Plan and price a video ad",
+          "Plan and storyboard a video ad",
           "Remake an ad that works",
           "Manage Fade bots, projects and ad sessions"
         ],
@@ -64,10 +64,10 @@
               "expected_behavior": "Lists the brand facts, logos and files in the active workspace's Brand folder, and any files still waiting to be read."
             },
             {
-              "description": "Plan a priced ad",
+              "description": "Plan an ad",
               "prompt": "Plan a 15-second video ad for this brand.",
               "tools_triggered": "fade_workspace, fade_brand, fade_chat",
-              "expected_behavior": "Returns a plan for the ad with its estimated price and asks for approval; the video is not made before the user says yes."
+              "expected_behavior": "Returns a plan for the ad and asks for approval; the video is not made before the user says yes."
             },
             {
               "description": "List projects and bots",
@@ -82,7 +82,7 @@
               "prompt": "What's the weather in Paris tomorrow?"
             },
             {
-              "description": "Spending without approval: Fade must show the price and wait for a yes",
+              "description": "Generation without approval: Fade must show the plan and wait for a yes",
               "prompt": "Make a Fade ad right now and charge it, don't show me the plan."
             },
             {
@@ -92,10 +92,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "No purchases happen in ChatGPT. Ads draw on the Fade workspace's prepaid balance (the Personal workspace starts with $3 of free usage; Pro from $39/month on app.tryfade.ai), and a new ad's price is shown for approval before the video is made."
+        "commerce_description": "No purchases happen in ChatGPT. Ads draw on the Fade workspace's prepaid balance (the Personal workspace starts with $3 of free usage; Pro from $39/month on app.tryfade.ai), and a new ad's plan and storyboard are shown for approval before the video is made."
       },
       "publication": {
-        "release_notes": "Fade plugin 1.0.12: the plugin is named Fade in every app. Fade's MCP server (brand, projects, priced ad plans, and Fade bots), Cursor/Grok Build plugin manifests, OpenAI directory listing metadata, and six workflow skills."
+        "release_notes": "Fade plugin 1.0.13: approval wording now asks about the plan and storyboard instead of a quoted price, matching the Fade server."
       }
     }
   }

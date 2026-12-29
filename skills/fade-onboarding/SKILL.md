@@ -31,7 +31,7 @@ web app, read [Inside the Fade app](#inside-the-fade-app) first.
 - A result with `accepted: false` is Fade declining for the reason given: tell the person, follow
   its suggestion, never retry unchanged.
 - State where work lands before making anything (`workspace` on every answer).
-- Free steps run without asking. Paid steps state their price first and run only on explicit yes.
+- Free steps run without asking. Steps that generate media ask for approval of the work first and run only on explicit yes.
 - Never ask for, paste or pass an API key or password in chat.
 - Keep each message short: one question, or one result and the next step.
 
@@ -183,8 +183,8 @@ Give three ready-to-send prompts filled with their brand and product:
 - From their own video: "Remake this video for <product>", with the file or a link.
 - From scratch: "Make a 15-second vertical ad for <product> that <goal>".
 
-Fade asks first, draws preview stills under a small preview allowance, and quotes
-the video render before any video, voice or music is spent.
+Fade asks first, draws preview stills, and asks for your approval of the storyboard
+before any video, voice or music is made.
 
 ### Optional: Google AI Studio key
 

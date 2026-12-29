@@ -7,7 +7,7 @@ Fade makes video ads for a brand. This plugin connects your AI app to Fade and a
 - **The Fade connection:** the remote MCP server at `https://mcp.tryfade.ai/mcp`. You sign in with your Wix account in the browser (OAuth); the plugin holds no keys or tokens.
 - **Six commands:**
   - `onboarding`: set up your brand in Fade, from its workspace and Brand folder to an approved brand kit.
-  - `ad`: plan a video ad from your Brand folder, then approve its price before anything is generated.
+  - `ad`: plan a video ad from your Brand folder, then approve the plan and storyboard before anything is generated.
   - `remake`: adapt a reference video's hook, pacing and structure to your brand.
   - `brand`: show the workspace's brand facts, assets and files still to read.
   - `projects`: list the workspace's projects and open one.
@@ -15,7 +15,7 @@ Fade makes video ads for a brand. This plugin connects your AI app to Fade and a
 
 ## What it sends and where
 
-Everything goes to Fade's own server at `mcp.tryfade.ai`, run by Wix. The plugin runs no local programs, scripts or hooks. When you use it, Fade receives what you ask for in the conversation, the files you add to your Brand folder, and the websites you ask it to read. For a new ad, Fade shows a plan with its price, then a storyboard, and waits for your approval before it makes the video.
+Everything goes to Fade's own server at `mcp.tryfade.ai`, run by Wix. The plugin runs no local programs, scripts or hooks. When you use it, Fade receives what you ask for in the conversation, the files you add to your Brand folder, and the websites you ask it to read. For a new ad, Fade shows a plan, then a storyboard, and waits for your approval before it makes the video.
 
 Any Wix account can sign in. Making videos uses your workspace's balance: your Personal workspace starts with $3 of free usage, and more is bought at [app.tryfade.ai](https://app.tryfade.ai).
 
